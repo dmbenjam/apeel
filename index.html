@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>apeel — Syracuse Culture Dashboard</title>
+    <link rel="icon" href="./icons/icon-small.svg" type="image/svg+xml" />
+    <link rel="icon" href="./icons/icon-small.svg" sizes="any" />
+    <link rel="shortcut icon" href="./icons/icon-small.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <div class="header-top">
+          <div>
+            <h1 class="app-title">
+              <img class="app-logo" src="./icons/icon-large.svg" alt="apeel" />
+            </h1>
+            <p class="app-subtitle">Story ideas for D.O. culture writers</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="filter-bar" aria-label="Filters">
+        <div class="filter filter-search">
+          <label for="searchInput">Search</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search events + news (titles, venues, keywords)…"
+            autocomplete="off"
+          />
+        </div>
+
+        <details class="advanced-filters">
+          <summary class="advanced-summary">
+            <span>Advanced filters</span>
+            <span class="advanced-summary-hint">Show + category + date windows</span>
+          </summary>
+
+          <div class="advanced-panel" aria-label="Advanced filters panel">
+            <div class="advanced-grid">
+              <div class="filter filter-show">
+                <label id="showLabel">Show</label>
+                <div class="segmented" role="group" aria-labelledby="showLabel">
+                  <button id="showAll" class="seg-btn is-active" type="button" aria-pressed="true">All</button>
+                  <button id="showEvents" class="seg-btn" type="button" aria-pressed="false">Events</button>
+                  <button id="showNews" class="seg-btn" type="button" aria-pressed="false">News</button>
+                </div>
+              </div>
+
+              <div class="filter">
+                <label for="categorySelect">Category</label>
+                <select id="categorySelect"></select>
+              </div>
+
+              <div class="filter">
+                <label for="eventsDateSelect">Events window</label>
+                <select id="eventsDateSelect"></select>
+              </div>
+
+              <div class="filter">
+                <label for="newsDateSelect">News window</label>
+                <select id="newsDateSelect"></select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="filter filter-refresh" aria-label="Refresh">
+          <label class="sr-only" for="refreshBtn">Refresh</label>
+          <div class="refresh-row">
+            <button id="refreshBtn" class="btn btn-icon" type="button" aria-label="Refresh">
+              <span class="sr-only">Refresh</span>
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118.04 122.88" aria-hidden="true" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M16.08,59.26A8,8,0,0,1,0,59.26a59,59,0,0,1,97.13-45V8a8,8,0,1,1,16.08,0V33.35a8,8,0,0,1-8,8L80.82,43.62a8,8,0,1,1-1.44-15.95l8-.73A43,43,0,0,0,16.08,59.26Zm22.77,19.6a8,8,0,0,1,1.44,16l-10.08.91A42.95,42.95,0,0,0,102,63.86a8,8,0,0,1,16.08,0A59,59,0,0,1,22.3,110v4.18a8,8,0,0,1-16.08,0V89.14h0a8,8,0,0,1,7.29-8l25.31-2.3Z"
+                />
+              </svg>
+            </button>
+            <div class="last-updated">
+              <span class="last-updated-label">Last updated</span>
+              <span id="lastUpdated" class="last-updated-value">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-row" aria-live="polite">
+        <div id="status" class="status" hidden></div>
+      </section>
+
+      <section>
+        <div id="grid" class="grid" aria-label="Results"></div>
+      </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close">×</button>
+        <div class="modal-body">
+          <div class="modal-details">
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <div id="modalMeta" class="modal-meta"></div>
+            <div id="modalLinks" class="modal-links"></div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="modal-images-header">
+            <h3 class="modal-section-title">Image inspiration</h3>
+            <a id="modalSeeMore" class="see-more" href="#" target="_blank" rel="noopener">See more images</a>
+          </div>
+
+          <div id="modalImagesStatus" class="modal-images-status"></div>
+          <div id="modalImages" class="image-grid" aria-label="Unsplash images"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
